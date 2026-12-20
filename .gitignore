@@ -1,0 +1,11 @@
+node_modules/
+dist/
+artifacts/
+.superdesign/
+.env*
+.DS_Store
+.vscode/
+coverage/
+test-results/
+playwright-report/
+*.log

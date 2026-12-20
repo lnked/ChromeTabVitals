@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>TabVitals · Настройки и история</title>
+  </head>
+  <body class="options">
+    <header>
+      <img src="/mark.svg" width="32" alt="" />TabVitals <a href="#settings">Настройки</a
+      ><a href="#history">История</a>
+    </header>
+    <main>
+      <form id="prefs" hidden>
+        <h1>Настройки</h1>
+        <section>
+          <h2>Системная нагрузка</h2>
+          <p>
+            Проверяем показатели компьютера каждые 30 секунд. Высокая нагрузка — превышение порога в
+            течение минуты.
+          </p>
+          <div class="fields">
+            <label>Память, %<input type="number" id="ram" min="10" max="100" required /></label>
+            <label>CPU, %<input type="number" id="cpu" min="10" max="100" required /></label>
+            <label
+              >Бездействие, мин<input type="number" id="idleMinutes" min="0" max="10080" required
+            /></label>
+          </div>
+          <label><input id="notifications" type="checkbox" />Уведомлять о высокой нагрузке</label>
+          <label><input id="history" type="checkbox" />Хранить историю на этом устройстве</label>
+        </section>
+        <section>
+          <h2>Защита вкладок</h2>
+          <p>
+            Активные, закреплённые и воспроизводящие звук вкладки защищены. Списки ниже действуют и
+            для поддоменов. Укажите по одному домену на строку.
+          </p>
+          <label for="exclusions">Никогда не выгружать</label>
+          <textarea id="exclusions" placeholder="meet.google.com" spellcheck="false"></textarea>
+          <label
+            ><input type="checkbox" id="auto" />Автоматически выгружать при нехватке памяти</label
+          >
+          <p>
+            Только для разрешённых сайтов, по одной вкладке каждые две минуты, до трёх за эпизод.
+            Исключения имеют приоритет. Звонки без звука и несохранённый ввод могут быть потеряны.
+          </p>
+          <label for="allowed">Разрешить автовыгрузку</label>
+          <textarea id="allowed" placeholder="example.org" spellcheck="false"></textarea>
+        </section>
+        <div class="actions">
+          <button type="button" id="reset">Сбросить</button
+          ><button class="primary">Сохранить</button>
+        </div>
+      </form>
+      <div id="log" hidden>
+        <h1>История</h1>
+        <section>
+          <div class="bar">
+            <h2>Память и CPU</h2>
+            <button id="clear"><i data-lucide="trash-2"></i>Очистить</button>
+          </div>
+          <p id="retention"></p>
+          <canvas
+            id="chart"
+            width="1200"
+            height="340"
+            aria-label="График нагрузки компьютера"
+          ></canvas>
+          <div class="bar">
+            <span class="ram">● Память</span><span class="cpu">● CPU</span><span id="range"></span>
+          </div>
+        </section>
+        <section>
+          <h2>Выгрузки</h2>
+          <div id="events"></div>
+        </section>
+        <section>
+          <h2>Замеры</h2>
+          <div id="samples"></div>
+        </section>
+      </div>
+      <div role="status" id="notice"></div>
+    </main>
+    <script type="module" src="/src/ui/options.ts"></script>
+  </body>
+</html>

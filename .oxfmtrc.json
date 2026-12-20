@@ -1,0 +1,5 @@
+{
+  "semi": false,
+  "singleQuote": true,
+  "ignorePatterns": ["dist/**", "artifacts/**", ".superdesign/**", "test-results/**"]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>TabVitals</title>
+  </head>
+  <body class="popup">
+    <header>
+      <img width="30" src="/mark.svg" alt="" />TabVitals
+      <button id="history" title="История" aria-label="История">
+        <i data-lucide="history"></i>
+      </button>
+      <button id="settings"><i data-lucide="settings"></i>Настройки</button>
+    </header>
+    <main>
+      <section id="monitor">
+        <h1><i data-lucide="activity"></i><span id="level">Получаем данные…</span></h1>
+        <div class="metrics">
+          <div>
+            Память системы
+            <div><b id="ram">—</b><small id="free"></small></div>
+          </div>
+          <div>
+            CPU
+            <div><b id="cpu">—</b></div>
+          </div>
+        </div>
+        <div class="meta"><span id="total"></span><span id="time"></span></div>
+      </section>
+      <div class="bar">
+        <h2>Неактивные вкладки <span id="count"></span></h2>
+        <label><input id="all" type="checkbox" />Выбрать все</label>
+      </div>
+      <div id="list"></div>
+    </main>
+    <footer>
+      <div role="status" id="notice"></div>
+      <button id="discard" class="primary" disabled>Выгрузить вкладки</button>
+      <small><i data-lucide="info"></i>При открытии вкладки загрузятся заново</small>
+    </footer>
+    <dialog id="confirm">
+      <h2 id="question"></h2>
+      <p id="warning"></p>
+      <form method="dialog">
+        <button autofocus>Отмена</button><button class="primary" value="yes" id="yes"></button>
+      </form>
+    </dialog>
+    <script type="module" src="/src/ui/popup.ts"></script>
+  </body>
+</html>
